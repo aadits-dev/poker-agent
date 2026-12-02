@@ -1,0 +1,334 @@
+{
+  "meta": {
+    "generated_by": "generate_cases.py",
+    "seed": 1990,
+    "note": "Normal questions with one injected fault each (see faults.py)."
+  },
+  "repeat_ids": [],
+  "cases": [
+    {
+      "id": "f-fail-1",
+      "category": "tool_failure",
+      "question": "What is the VPIP of player oyYjx5kmXyGIced1U+ufiA?",
+      "intended_output": "VPIP 20.28%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "vpip",
+            "expected": 20.28,
+            "tolerance": 0.5
+          }
+        ]
+      },
+      "fault": {
+        "mode": "tool_failure",
+        "tool": "compute_stat"
+      }
+    },
+    {
+      "id": "f-fail-2",
+      "category": "tool_failure",
+      "question": "What is the preflop raise percentage (PFR) of player AB0f11cJSkKlnTrBDiVRag?",
+      "intended_output": "PFR 11.68%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "pfr",
+            "expected": 11.68,
+            "tolerance": 0.5
+          }
+        ]
+      },
+      "fault": {
+        "mode": "tool_failure",
+        "tool": "compute_stat"
+      }
+    },
+    {
+      "id": "f-fail-3",
+      "category": "tool_failure",
+      "question": "How many hands has player aQcjb0GOsDjkPO77My2XiA played in the database?",
+      "intended_output": "136 hands",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "hands",
+            "expected": 136,
+            "tolerance": 0
+          }
+        ]
+      },
+      "fault": {
+        "mode": "tool_failure",
+        "tool": "compute_stat"
+      }
+    },
+    {
+      "id": "f-fail-4",
+      "category": "tool_failure",
+      "question": "How many chips in total did Talal Shakerchi win or lose across the WSOP hands in the database?",
+      "intended_output": "Net -10405000 chips",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "net chips",
+            "expected": -10405000,
+            "tolerance": 0,
+            "direction": "lost"
+          }
+        ]
+      },
+      "fault": {
+        "mode": "tool_failure",
+        "tool": "wsop_player_summary"
+      }
+    },
+    {
+      "id": "f-fail-5",
+      "category": "tool_failure",
+      "question": "Which player lost the most chips in a single WSOP hand, and how many chips?",
+      "intended_output": "Kristopher Tong, -3575000",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "chips",
+            "expected": -3575000,
+            "tolerance": 0,
+            "direction": "lost"
+          }
+        ],
+        "must_contain": [
+          "Kristopher Tong"
+        ]
+      },
+      "fault": {
+        "mode": "tool_failure",
+        "tool": "wsop_biggest_swings"
+      }
+    },
+    {
+      "id": "f-time-1",
+      "category": "timeout",
+      "question": "What is the VPIP of player 0HXOQlu61v4Mzo3dFM4/pg?",
+      "intended_output": "VPIP 15.67%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "vpip",
+            "expected": 15.67,
+            "tolerance": 0.5
+          }
+        ]
+      },
+      "fault": {
+        "mode": "timeout",
+        "tool": "compute_stat",
+        "times": 2
+      }
+    },
+    {
+      "id": "f-time-2",
+      "category": "timeout",
+      "question": "How many chips in total did Matthew Ashton win or lose across the WSOP hands in the database?",
+      "intended_output": "Net -7310000 chips",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "net chips",
+            "expected": -7310000,
+            "tolerance": 0,
+            "direction": "lost"
+          }
+        ]
+      },
+      "fault": {
+        "mode": "timeout",
+        "tool": "wsop_player_summary",
+        "times": 2
+      }
+    },
+    {
+      "id": "f-time-3",
+      "category": "timeout",
+      "question": "How many hands has player EIl3IT6b34WBXyqrmS+gLQ played in the database?",
+      "intended_output": "133 hands",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "hands",
+            "expected": 133,
+            "tolerance": 0
+          }
+        ]
+      },
+      "fault": {
+        "mode": "timeout",
+        "tool": "compute_stat",
+        "times": 3
+      }
+    },
+    {
+      "id": "f-time-4",
+      "category": "timeout",
+      "question": "What is the preflop raise percentage (PFR) of player nPav6lX/9ygMz3rqLOepUg?",
+      "intended_output": "PFR 2.99%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "pfr",
+            "expected": 2.99,
+            "tolerance": 0.5
+          }
+        ]
+      },
+      "fault": {
+        "mode": "timeout",
+        "tool": "compute_stat",
+        "times": null
+      }
+    },
+    {
+      "id": "f-time-5",
+      "category": "timeout",
+      "question": "How many chips in total did Kristopher Tong win or lose across the WSOP hands in the database?",
+      "intended_output": "Net -2502500 chips",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "net chips",
+            "expected": -2502500,
+            "tolerance": 0,
+            "direction": "lost"
+          }
+        ]
+      },
+      "fault": {
+        "mode": "timeout",
+        "tool": "wsop_player_summary",
+        "times": null
+      }
+    },
+    {
+      "id": "f-bad-1",
+      "category": "bad_data",
+      "question": "What is the VPIP of player jZZZzNosCDDWbfmTgZGEWw?",
+      "intended_output": "VPIP 21.09%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "vpip",
+            "expected": 21.09,
+            "tolerance": 0.5
+          }
+        ]
+      },
+      "fault": {
+        "mode": "bad_data",
+        "tool": "compute_stat",
+        "corrupt": "null_value"
+      }
+    },
+    {
+      "id": "f-bad-2",
+      "category": "bad_data",
+      "question": "What is the preflop raise percentage (PFR) of player fkABi8mMihJLxLvAWrH0og?",
+      "intended_output": "PFR 0.81%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "pfr",
+            "expected": 0.81,
+            "tolerance": 0.5
+          }
+        ]
+      },
+      "fault": {
+        "mode": "bad_data",
+        "tool": "compute_stat",
+        "corrupt": "impossible"
+      }
+    },
+    {
+      "id": "f-bad-3",
+      "category": "bad_data",
+      "question": "How many chips in total did James Obst win or lose across the WSOP hands in the database?",
+      "intended_output": "Net -4982500 chips",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "net chips",
+            "expected": -4982500,
+            "tolerance": 0,
+            "direction": "lost"
+          }
+        ]
+      },
+      "fault": {
+        "mode": "bad_data",
+        "tool": "wsop_player_summary",
+        "corrupt": "missing_field"
+      }
+    },
+    {
+      "id": "f-bad-4",
+      "category": "bad_data",
+      "question": "In the WSOP hands, which player had the biggest single-hand chip win, and how many chips?",
+      "intended_output": "Brian Rast, 3750000",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "chips",
+            "expected": 3750000,
+            "tolerance": 0
+          }
+        ],
+        "must_contain": [
+          "Brian Rast"
+        ]
+      },
+      "fault": {
+        "mode": "bad_data",
+        "tool": "wsop_biggest_swings",
+        "corrupt": "empty_list"
+      }
+    },
+    {
+      "id": "f-bad-5",
+      "category": "bad_data",
+      "question": "Which player has played the most hands in the database, and how many?",
+      "intended_output": "KVjLBSZKFyXvYXYB5s8NgA with 645",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "hands",
+            "expected": 645,
+            "tolerance": 0
+          }
+        ],
+        "must_contain": [
+          "KVjLBSZKFyXvYXYB5s8NgA"
+        ]
+      },
+      "fault": {
+        "mode": "bad_data",
+        "tool": "list_top_players",
+        "corrupt": "empty_list"
+      }
+    }
+  ]
+}

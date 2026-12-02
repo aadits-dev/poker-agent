@@ -1,0 +1,9 @@
+{
+  "model": "gemini-3.5-flash",
+  "provider": "Google Gemini API, paid tier, standard",
+  "input_usd_per_million_tokens": 1.50,
+  "output_usd_per_million_tokens": 9.00,
+  "retrieved": "2026-12-01",
+  "source": "https://ai.google.dev/gemini-api/docs/pricing",
+  "note": "List prices. Reported costs are list-price estimates computed from token counts. Thinking tokens are counted as output tokens."
+}

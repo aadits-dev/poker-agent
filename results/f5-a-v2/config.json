@@ -1,0 +1,26 @@
+{
+  "run_id": "f5-a-v2",
+  "date": "2026-12-01 21:41:04",
+  "systems": [
+    "agent_mcp"
+  ],
+  "model": "gemini-3.5-flash",
+  "temperature": 0,
+  "retry_policy": "5 attempts per model call, waits 3/6/12/24 s; 429, 5xx and network errors retried; 3 tool retries with backoff 0.5s doubling",
+  "request_timeout_ms": 60000,
+  "pacing_min_interval_s": 0.3,
+  "tool_call_limit": 8,
+  "cases_file": "test_cases.json",
+  "cases_sha256": "a6635ccc5fac39d8",
+  "repeat_protocol": "2 extra runs for the repeat cases (3 total per system), kept out of pass-rate denominators",
+  "mcp_descriptions": "v2",
+  "data_row_counts": {
+    "hands": 2966,
+    "actions": 24844,
+    "wsop_hands": 83,
+    "wsop_results": 386
+  },
+  "python": "3.13.2",
+  "google_genai": "3.6.1",
+  "git_commit": "16df5c3da9011f3b6dd95a0e714903b3e48a4dd4"
+}

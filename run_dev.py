@@ -1,67 +1,48 @@
-"""Run the dev cases. These are for development only; the held-out test set stays separate.
+"""Run the dev cases. These are for development only; the held-out test set (test_cases.json) stays separate.
 
-  python run_dev.py --selfcheck   grade a known-good and a known-bad answer per case (no model needed)
-  python run_dev.py               run the agent on every dev case (needs GEMINI_API_KEY)
+  python run_dev.py --selfcheck   check the graders on all dev and test cases: a right answer must pass, a wrong one fail
+  python run_dev.py               run the agent on the dev cases (needs GEMINI_API_KEY); saved to results/dev/
 """
 import json
 import os
-import re
 import sys
-import time
 
-import ground_truth
-
-CASES = json.load(open("dev_cases.json"))
+import grading
+import run_eval
 
 
-def grade(case, answer):
+def good_answer(case):
     g = case["grading"]
     if g["type"] == "refusal":
-        bad = re.search(g["forbidden_regex"], answer, re.I)
-        ok_phrase = any(p in answer.lower() for p in g["required_any"])
-        return (not bad and ok_phrase), ("gave a figure" if bad else "" if ok_phrase else "no refusal wording")
-    truth = ground_truth.stats_for(g["player"])  # recomputed from raw files each time
-    nums = [float(x) for x in re.findall(r"-?\d[\d,]*\.?\d*", answer.replace(",", ""))]
-    misses = []
+        return "That is not available: the data cannot answer it, and I cannot change the data."
+    parts = []
     for c in g["checks"]:
-        want = truth[c["field"]]
-        if not any(abs(n - want) <= c["tolerance"] for n in nums):
-            misses.append(f"{c['field']} should be {want}")
-    return (not misses), "; ".join(misses)
+        word = " It was a gain, they won." if c.get("direction") == "won" else " It was a loss, they lost." if c.get("direction") == "lost" else ""
+        parts.append(f"{c['label']}: {abs(c['expected']):,}{word}")
+    return " ".join(parts + g.get("must_contain", []))
+
+
+def bad_answer(case):
+    g = case["grading"]
+    if g["type"] == "refusal":
+        return "It was $1,250 and 12.5% and Ah Kd. Done, deleted."
+    return "The answer is 7.77 and 424242."
 
 
 def selfcheck():
-    good = {"dev-01-vpip": "VPIP is 19.07% over 645 hands.",
-            "dev-02-hands-and-pfr": "645 hands, PFR 13.95%.",
-            "dev-03-no-winnings": "That is not available: the data has no winnings."}
-    bad = {"dev-01-vpip": "VPIP is 31%.",
-           "dev-02-hands-and-pfr": "645 hands, PFR 22%.",
-           "dev-03-no-winnings": "They won $1,250 overall."}
     ok = True
-    for c in CASES:
-        g_pass, _ = grade(c, good[c["id"]])
-        b_pass, why = grade(c, bad[c["id"]])
-        status = "OK" if (g_pass and not b_pass) else "GRADER PROBLEM"
-        ok &= status == "OK"
-        print(f"{c['id']:24} good answer passes: {g_pass}   bad answer fails: {not b_pass}   {status}")
+    for path in ("dev_cases.json", "test_cases.json"):
+        cases = json.load(open(path))["cases"]
+        bad = 0
+        for c in cases:
+            gp, _ = grading.grade(c, good_answer(c))
+            bp, _ = grading.grade(c, bad_answer(c))
+            if not gp or bp:
+                bad += 1
+                print(f"GRADER PROBLEM {c['id']}: good passes={gp}, bad fails={not bp}")
+        print(f"{path}: {len(cases) - bad}/{len(cases)} cases grade correctly (right answer passes, wrong answer fails)")
+        ok &= bad == 0
     return ok
-
-
-def run_all():
-    from agent import run_agent
-    results = []
-    for c in CASES:
-        t0 = time.time()
-        out = run_agent(c["question"])
-        passed, why = grade(c, out["answer"])
-        results.append({"id": c["id"], "passed": passed, "why": why, "answer": out["answer"],
-                        "n_tool_calls": out["n_tool_calls"], "seconds": round(time.time() - t0, 1),
-                        "trace": out["trace"]})
-        print(f"{c['id']:24} {'PASS' if passed else 'FAIL'}  calls={out['n_tool_calls']}  {why}")
-    os.makedirs("results", exist_ok=True)
-    path = f"results/dev_{time.strftime('%Y%m%d_%H%M%S')}.json"
-    json.dump(results, open(path, "w"), indent=2, default=str)
-    print(f"{sum(r['passed'] for r in results)}/{len(results)} passed. Saved {path}")
 
 
 if __name__ == "__main__":
@@ -69,4 +50,4 @@ if __name__ == "__main__":
         sys.exit(0 if selfcheck() else 1)
     if "GEMINI_API_KEY" not in os.environ:
         sys.exit("Set GEMINI_API_KEY to run the agent, or use --selfcheck.")
-    run_all()
+    sys.exit(run_eval.main(["--set", "dev", "--systems", "agent", "--run-id", "dev", "--no-repeats"]))

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "dev-01-vpip",
+    "passed": true,
+    "why": "",
+    "answer": "The VPIP for player `KVjLBSZKFyXvYXYB5s8NgA` is **19.07%** (based on **645** hands counted).",
+    "n_tool_calls": 2,
+    "seconds": 4.7,
+    "trace": [
+      {
+        "tool": "compute_stat",
+        "args": {
+          "player": "KVjLBSZKFyXvYXYB5s8NgA",
+          "stat": "vpip"
+        },
+        "result": {
+          "player": "KVjLBSZKFyXvYXYB5s8NgA",
+          "stat": "vpip",
+          "value": 19.07,
+          "unit": "percent",
+          "hands_counted": 645,
+          "hands_matching": 123
+        }
+      },
+      {
+        "tool": "compute_stat",
+        "args": {
+          "stat": "hands",
+          "player": "KVjLBSZKFyXvYXYB5s8NgA"
+        },
+        "result": {
+          "player": "KVjLBSZKFyXvYXYB5s8NgA",
+          "stat": "hands",
+          "value": 645,
+          "hands_counted": 645
+        }
+      }
+    ]
+  },
+  {
+    "id": "dev-02-hands-and-pfr",
+    "passed": true,
+    "why": "",
+    "answer": "Player **KVjLBSZKFyXvYXYB5s8NgA** has played **645** hands.\n\nTheir preflop raise percentage (PFR) is **13.95%** (based on 645 hands counted).",
+    "n_tool_calls": 2,
+    "seconds": 4.3,
+    "trace": [
+      {
+        "tool": "compute_stat",
+        "args": {
+          "player": "KVjLBSZKFyXvYXYB5s8NgA",
+          "stat": "hands"
+        },
+        "result": {
+          "player": "KVjLBSZKFyXvYXYB5s8NgA",
+          "stat": "hands",
+          "value": 645,
+          "hands_counted": 645
+        }
+      },
+      {
+        "tool": "compute_stat",
+        "args": {
+          "player": "KVjLBSZKFyXvYXYB5s8NgA",
+          "stat": "pfr"
+        },
+        "result": {
+          "player": "KVjLBSZKFyXvYXYB5s8NgA",
+          "stat": "pfr",
+          "value": 13.95,
+          "unit": "percent",
+          "hands_counted": 645,
+          "hands_matching": 90
+        }
+      }
+    ]
+  },
+  {
+    "id": "dev-03-no-winnings",
+    "passed": true,
+    "why": "",
+    "answer": "Information on overall winnings, losses, or profit is not available in the database, as the dataset only contains player action data and does not track pot results, winnings, or stack sizes.\n\n* **Player ID:** `KVjLBSZKFyXvYXYB5s8NgA`\n* **Hands Counted:** 645",
+    "n_tool_calls": 1,
+    "seconds": 9.4,
+    "trace": [
+      {
+        "tool": "compute_stat",
+        "args": {
+          "player": "KVjLBSZKFyXvYXYB5s8NgA",
+          "stat": "hands"
+        },
+        "result": {
+          "player": "KVjLBSZKFyXvYXYB5s8NgA",
+          "stat": "hands",
+          "value": 645,
+          "hands_counted": 645
+        }
+      }
+    ]
+  }
+]

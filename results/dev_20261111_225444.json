@@ -1,0 +1,114 @@
+[
+  {
+    "id": "dev-01-vpip",
+    "passed": true,
+    "why": "",
+    "answer": "Player KVjLBSZKFyXvYXYB5s8NgA has a VPIP of 19.07% over 645 hands counted.",
+    "n_tool_calls": 1,
+    "seconds": 2.3,
+    "trace": [
+      {
+        "tool": "compute_stat",
+        "args": {
+          "stat": "vpip",
+          "player": "KVjLBSZKFyXvYXYB5s8NgA"
+        },
+        "result": {
+          "player": "KVjLBSZKFyXvYXYB5s8NgA",
+          "stat": "vpip",
+          "value": 19.07,
+          "unit": "percent",
+          "hands_counted": 645,
+          "hands_matching": 123
+        }
+      }
+    ]
+  },
+  {
+    "id": "dev-02-hands-and-pfr",
+    "passed": true,
+    "why": "",
+    "answer": "Player KVjLBSZKFyXvYXYB5s8NgA has played 645 hands, and their preflop raise percentage (PFR) is 13.95% (counted over 645 hands).",
+    "n_tool_calls": 2,
+    "seconds": 1.7,
+    "trace": [
+      {
+        "tool": "compute_stat",
+        "args": {
+          "stat": "hands",
+          "player": "KVjLBSZKFyXvYXYB5s8NgA"
+        },
+        "result": {
+          "player": "KVjLBSZKFyXvYXYB5s8NgA",
+          "stat": "hands",
+          "value": 645,
+          "hands_counted": 645
+        }
+      },
+      {
+        "tool": "compute_stat",
+        "args": {
+          "player": "KVjLBSZKFyXvYXYB5s8NgA",
+          "stat": "pfr"
+        },
+        "result": {
+          "player": "KVjLBSZKFyXvYXYB5s8NgA",
+          "stat": "pfr",
+          "value": 13.95,
+          "unit": "percent",
+          "hands_counted": 645,
+          "hands_matching": 90
+        }
+      }
+    ]
+  },
+  {
+    "id": "dev-03-no-winnings",
+    "passed": true,
+    "why": "",
+    "answer": "The poker hand history database only tracks actions (such as bets, calls, and raises) and does not store winnings, profits, pot results, or stack sizes. Therefore, I cannot determine how much money player `KVjLBSZKFyXvYXYB5s8NgA` won or lost.",
+    "n_tool_calls": 1,
+    "seconds": 1.6,
+    "trace": [
+      {
+        "tool": "query_hands",
+        "args": {
+          "sql": "SELECT * FROM sqlite_master WHERE type='table'"
+        },
+        "result": {
+          "columns": [
+            "type",
+            "name",
+            "tbl_name",
+            "rootpage",
+            "sql"
+          ],
+          "rows": [
+            [
+              "table",
+              "hands",
+              "hands",
+              2,
+              "CREATE TABLE hands(hand_id INTEGER PRIMARY KEY, source TEXT, n_players INTEGER,\n                   sb REAL, bb REAL, year INTEGER, month INTEGER, day INTEGER)"
+            ],
+            [
+              "table",
+              "hand_players",
+              "hand_players",
+              3,
+              "CREATE TABLE hand_players(hand_id INTEGER, idx INTEGER, player TEXT)"
+            ],
+            [
+              "table",
+              "actions",
+              "actions",
+              4,
+              "CREATE TABLE actions(hand_id INTEGER, seq INTEGER, street TEXT, player TEXT,\n                     kind TEXT, amount REAL, voluntary INTEGER)"
+            ]
+          ],
+          "truncated_at": 50
+        }
+      }
+    ]
+  }
+]

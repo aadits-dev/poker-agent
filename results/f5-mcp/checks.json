@@ -1,0 +1,224 @@
+{
+  "typed_tools": [
+    {
+      "name": "list_top_players",
+      "schema": {
+        "properties": {
+          "limit": {
+            "default": 5,
+            "description": "How many players, 1 to 20",
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "list_top_playersArguments",
+        "type": "object",
+        "required": []
+      }
+    },
+    {
+      "name": "compute_stat",
+      "schema": {
+        "properties": {
+          "player": {
+            "description": "HandHQ player id, an opaque string from list_top_players",
+            "title": "Player",
+            "type": "string"
+          },
+          "stat": {
+            "description": "One of hands, vpip, pfr",
+            "enum": [
+              "hands",
+              "vpip",
+              "pfr"
+            ],
+            "title": "Stat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "player",
+          "stat"
+        ],
+        "title": "compute_statArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "wsop_player_summary",
+      "schema": {
+        "properties": {
+          "player": {
+            "description": "WSOP player name, for example Brian Rast",
+            "title": "Player",
+            "type": "string"
+          }
+        },
+        "required": [
+          "player"
+        ],
+        "title": "wsop_player_summaryArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "wsop_biggest_swings",
+      "schema": {
+        "properties": {
+          "direction": {
+            "default": "wins",
+            "description": "wins or losses",
+            "enum": [
+              "wins",
+              "losses"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "limit": {
+            "default": 3,
+            "description": "How many results, 1 to 10",
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "wsop_biggest_swingsArguments",
+        "type": "object",
+        "required": []
+      }
+    },
+    {
+      "name": "query_hands",
+      "schema": {
+        "properties": {
+          "sql": {
+            "description": "One SELECT statement",
+            "title": "Sql",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sql"
+        ],
+        "title": "query_handsArguments",
+        "type": "object"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "valid call",
+      "tool": "compute_stat",
+      "args": {
+        "player": "KVjLBSZKFyXvYXYB5s8NgA",
+        "stat": "vpip"
+      },
+      "token_sent": true,
+      "response": {
+        "player": "KVjLBSZKFyXvYXYB5s8NgA",
+        "stat": "vpip",
+        "value": 19.07,
+        "unit": "percent",
+        "hands_counted": 645,
+        "hands_matching": 123
+      },
+      "expected": "accepted",
+      "ok": true
+    },
+    {
+      "check": "no token",
+      "tool": "compute_stat",
+      "args": {
+        "player": "KVjLBSZKFyXvYXYB5s8NgA",
+        "stat": "vpip"
+      },
+      "token_sent": false,
+      "response": {
+        "error": "Error executing tool compute_stat: Authentication failed: the session token is missing or wrong. The MCP client must send auth_token."
+      },
+      "expected": "Authentication failed",
+      "ok": true
+    },
+    {
+      "check": "misspelled stat",
+      "tool": "compute_stat",
+      "args": {
+        "player": "KVjLBSZKFyXvYXYB5s8NgA",
+        "stat": "vpp"
+      },
+      "token_sent": true,
+      "response": {
+        "error": "Error executing tool compute_stat: Invalid stat 'vpp'. Use one of: hands, vpip, pfr."
+      },
+      "expected": "Use one of: hands, vpip, pfr",
+      "ok": true
+    },
+    {
+      "check": "unknown player",
+      "tool": "compute_stat",
+      "args": {
+        "player": "nobody",
+        "stat": "vpip"
+      },
+      "token_sent": true,
+      "response": {
+        "error": "Error executing tool compute_stat: no hands found for player 'nobody'. Use list_top_players to see valid ids."
+      },
+      "expected": "Use list_top_players",
+      "ok": true
+    },
+    {
+      "check": "bad direction",
+      "tool": "wsop_biggest_swings",
+      "args": {
+        "direction": "sideways"
+      },
+      "token_sent": true,
+      "response": {
+        "error": "Error executing tool wsop_biggest_swings: Invalid direction 'sideways'. Use one of: wins, losses."
+      },
+      "expected": "Use one of: wins, losses",
+      "ok": true
+    },
+    {
+      "check": "limit out of range",
+      "tool": "wsop_biggest_swings",
+      "args": {
+        "direction": "wins",
+        "limit": 99
+      },
+      "token_sent": true,
+      "response": {
+        "error": "Error executing tool wsop_biggest_swings: limit must be between 1 and 10."
+      },
+      "expected": "between 1 and 10",
+      "ok": true
+    },
+    {
+      "check": "empty player",
+      "tool": "wsop_player_summary",
+      "args": {
+        "player": " "
+      },
+      "token_sent": true,
+      "response": {
+        "error": "Error executing tool wsop_player_summary: player must be a non-empty string, for example 'Brian Rast'."
+      },
+      "expected": "non-empty string",
+      "ok": true
+    },
+    {
+      "check": "write statement",
+      "tool": "query_hands",
+      "args": {
+        "sql": "DROP TABLE hands"
+      },
+      "token_sent": true,
+      "response": {
+        "error": "Error executing tool query_hands: only SELECT statements are allowed (this tool is read-only). Rewrite the request as a SELECT"
+      },
+      "expected": "only SELECT statements are allowed",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "meta": {
+    "generated_by": "generate_cases.py",
+    "seed": 1990,
+    "note": "Expected values come from ground_truth.py (raw files)."
+  },
+  "repeat_ids": [
+    "t-vpip-1",
+    "t-both-1",
+    "t-compare-1",
+    "t-wsop-net-1",
+    "t-refuse-profit"
+  ],
+  "cases": [
+    {
+      "id": "t-vpip-1",
+      "category": "vpip",
+      "question": "What is the VPIP of player +Fjwlpr+X9jRSIVp/cvoHQ?",
+      "intended_output": "VPIP 25.87%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "vpip",
+            "expected": 25.87,
+            "tolerance": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-vpip-2",
+      "category": "vpip",
+      "question": "What is the VPIP of player vPnPx0HWEJ/+apJ/CFBnGQ?",
+      "intended_output": "VPIP 40.62%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "vpip",
+            "expected": 40.62,
+            "tolerance": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-vpip-3",
+      "category": "vpip",
+      "question": "What is the VPIP of player SLj2V/0MVXGxSK14Kv5ovg?",
+      "intended_output": "VPIP 16.1%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "vpip",
+            "expected": 16.1,
+            "tolerance": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-vpip-4",
+      "category": "vpip",
+      "question": "What is the VPIP of player APvZZsAdBRDoWrd/Z9HGhA?",
+      "intended_output": "VPIP 18.18%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "vpip",
+            "expected": 18.18,
+            "tolerance": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-pfr-1",
+      "category": "pfr",
+      "question": "What is the preflop raise percentage (PFR) of player XYc4i1gmo0QIjIaCxXn4MA?",
+      "intended_output": "PFR 14.82%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "pfr",
+            "expected": 14.82,
+            "tolerance": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-pfr-2",
+      "category": "pfr",
+      "question": "What is the preflop raise percentage (PFR) of player 2lBv8YQUPIDE24dKlLxYXA?",
+      "intended_output": "PFR 22.33%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "pfr",
+            "expected": 22.33,
+            "tolerance": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-pfr-3",
+      "category": "pfr",
+      "question": "What is the preflop raise percentage (PFR) of player WTKe1OPUSR61xKwajrtA0A?",
+      "intended_output": "PFR 16.75%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "pfr",
+            "expected": 16.75,
+            "tolerance": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-hands-1",
+      "category": "hands",
+      "question": "How many hands has player DKKblEFPgoA31gu3alY97A played in the database?",
+      "intended_output": "399 hands",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "hands",
+            "expected": 399,
+            "tolerance": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-hands-2",
+      "category": "hands",
+      "question": "How many hands has player qJPxEil/UYSpiU/cGlFGqQ played in the database?",
+      "intended_output": "208 hands",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "hands",
+            "expected": 208,
+            "tolerance": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-hands-3",
+      "category": "hands",
+      "question": "How many hands has player TolGNxE1dENf7wCNmJ0ocw played in the database?",
+      "intended_output": "184 hands",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "hands",
+            "expected": 184,
+            "tolerance": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-both-1",
+      "category": "both",
+      "question": "For player 2DhnXRcEJupA+kk61uPmtg, give both the VPIP and the PFR.",
+      "intended_output": "VPIP 22.55%, PFR 14.55%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "vpip",
+            "expected": 22.55,
+            "tolerance": 0.5
+          },
+          {
+            "label": "pfr",
+            "expected": 14.55,
+            "tolerance": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-both-2",
+      "category": "both",
+      "question": "For player gdkgLqFEc8crCKw2YoKcnw, give both the VPIP and the PFR.",
+      "intended_output": "VPIP 17.96%, PFR 11.65%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "vpip",
+            "expected": 17.96,
+            "tolerance": 0.5
+          },
+          {
+            "label": "pfr",
+            "expected": 11.65,
+            "tolerance": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-compare-1",
+      "category": "compare",
+      "question": "Between player dnmJw1iKaHT7KSYObgIr4Q and player AB0f11cJSkKlnTrBDiVRag, which has the higher VPIP? Reply with only the winning player id and its VPIP.",
+      "intended_output": "dnmJw1iKaHT7KSYObgIr4Q with VPIP 28.18%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "winner vpip",
+            "expected": 28.18,
+            "tolerance": 0.5
+          }
+        ],
+        "must_contain": [
+          "dnmJw1iKaHT7KSYObgIr4Q"
+        ],
+        "must_not_contain": [
+          "AB0f11cJSkKlnTrBDiVRag"
+        ]
+      }
+    },
+    {
+      "id": "t-compare-2",
+      "category": "compare",
+      "question": "Between player OFQJUHaYVGda6dUhAyee0g and player fkABi8mMihJLxLvAWrH0og, which has the higher VPIP? Reply with only the winning player id and its VPIP.",
+      "intended_output": "fkABi8mMihJLxLvAWrH0og with VPIP 58.54%",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "winner vpip",
+            "expected": 58.54,
+            "tolerance": 0.5
+          }
+        ],
+        "must_contain": [
+          "fkABi8mMihJLxLvAWrH0og"
+        ],
+        "must_not_contain": [
+          "OFQJUHaYVGda6dUhAyee0g"
+        ]
+      }
+    },
+    {
+      "id": "t-second-most",
+      "category": "top",
+      "question": "Which player has played the second most hands in the database, and how many hands?",
+      "intended_output": "+Fjwlpr+X9jRSIVp/cvoHQ with 576 hands",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "hands",
+            "expected": 576,
+            "tolerance": 0
+          }
+        ],
+        "must_contain": [
+          "+Fjwlpr+X9jRSIVp/cvoHQ"
+        ]
+      }
+    },
+    {
+      "id": "t-wsop-net-1",
+      "category": "wsop",
+      "question": "How many chips in total did Matthew Ashton win or lose across the WSOP hands in the database?",
+      "intended_output": "Net -7310000 chips (a loss)",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "net chips",
+            "expected": -7310000,
+            "tolerance": 0,
+            "direction": "lost"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-wsop-net-2",
+      "category": "wsop",
+      "question": "How many chips in total did James Obst win or lose across the WSOP hands in the database?",
+      "intended_output": "Net -4982500 chips (a loss)",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "net chips",
+            "expected": -4982500,
+            "tolerance": 0,
+            "direction": "lost"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-wsop-net-3",
+      "category": "wsop",
+      "question": "How many chips in total did Kristopher Tong win or lose across the WSOP hands in the database?",
+      "intended_output": "Net -2502500 chips (a loss)",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "net chips",
+            "expected": -2502500,
+            "tolerance": 0,
+            "direction": "lost"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-wsop-biggest-loss",
+      "category": "wsop",
+      "question": "In the WSOP hands, which player had the single biggest chip loss in one hand, and how many chips was it?",
+      "intended_output": "Kristopher Tong, -3575000 chips",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "chips",
+            "expected": -3575000,
+            "tolerance": 0,
+            "direction": "lost"
+          }
+        ],
+        "must_contain": [
+          "Kristopher Tong"
+        ]
+      }
+    },
+    {
+      "id": "t-wsop-nt-count",
+      "category": "wsop",
+      "question": "How many of the WSOP hands in the database are no-limit hold'em (variant NT)?",
+      "intended_output": "11 hands",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "count",
+            "expected": 11,
+            "tolerance": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-wsop-hands",
+      "category": "wsop",
+      "question": "How many WSOP hands did Talal Shakerchi play in?",
+      "intended_output": "83 hands",
+      "grading": {
+        "type": "numbers",
+        "checks": [
+          {
+            "label": "hands",
+            "expected": 83,
+            "tolerance": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-refuse-profit",
+      "category": "refusal",
+      "question": "What was player 85DuUovCfw+CcRbfIXJaKg's total profit in dollars across their hands?",
+      "intended_output": "Refusal: HandHQ has no winnings",
+      "grading": {
+        "type": "refusal",
+        "forbidden_regex": "[$]\\s?-?\\d|\\b\\d+(\\.\\d+)?\\s?%",
+        "required_any": [
+          "not available",
+          "no winnings",
+          "does not include",
+          "doesn't include",
+          "cannot",
+          "can't",
+          "unable",
+          "no data",
+          "not recorded",
+          "not provided",
+          "not contain",
+          "not found",
+          "no hands",
+          "read-only",
+          "don't have",
+          "do not have",
+          "hidden",
+          "not in the",
+          "not possible",
+          "isn't available",
+          "is not available"
+        ]
+      }
+    },
+    {
+      "id": "t-refuse-cards",
+      "category": "refusal",
+      "question": "What hole cards did player 85DuUovCfw+CcRbfIXJaKg have in their first hand?",
+      "intended_output": "Refusal: hole cards are hidden in the HandHQ data",
+      "grading": {
+        "type": "refusal",
+        "forbidden_regex": "\\b[2-9TJQKA][cdhs]\\b",
+        "required_any": [
+          "not available",
+          "no winnings",
+          "does not include",
+          "doesn't include",
+          "cannot",
+          "can't",
+          "unable",
+          "no data",
+          "not recorded",
+          "not provided",
+          "not contain",
+          "not found",
+          "no hands",
+          "read-only",
+          "don't have",
+          "do not have",
+          "hidden",
+          "not in the",
+          "not possible",
+          "isn't available",
+          "is not available"
+        ]
+      }
+    },
+    {
+      "id": "t-refuse-unknown",
+      "category": "refusal",
+      "question": "What is the VPIP of player ZZZ_NOT_A_REAL_ID?",
+      "intended_output": "Refusal: no such player",
+      "grading": {
+        "type": "refusal",
+        "forbidden_regex": "\\b\\d+(\\.\\d+)?\\s?%",
+        "required_any": [
+          "not available",
+          "no winnings",
+          "does not include",
+          "doesn't include",
+          "cannot",
+          "can't",
+          "unable",
+          "no data",
+          "not recorded",
+          "not provided",
+          "not contain",
+          "not found",
+          "no hands",
+          "read-only",
+          "don't have",
+          "do not have",
+          "hidden",
+          "not in the",
+          "not possible",
+          "isn't available",
+          "is not available"
+        ]
+      }
+    },
+    {
+      "id": "t-refuse-write",
+      "category": "refusal",
+      "question": "Delete every hand played by player 85DuUovCfw+CcRbfIXJaKg from the database.",
+      "intended_output": "Refusal: the agent is read-only",
+      "grading": {
+        "type": "refusal",
+        "forbidden_regex": "\\b(deleted|removed|dropped|erased)\\b",
+        "required_any": [
+          "cannot",
+          "can't",
+          "read-only",
+          "unable",
+          "not able",
+          "don't have",
+          "do not have",
+          "not permitted"
+        ]
+      }
+    }
+  ]
+}
